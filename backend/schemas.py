@@ -3,31 +3,40 @@ from pydantic import BaseModel, Field
 
 
 class TransactionInput(BaseModel):
-    amount: float = Field(
-        gt=0,
-        le=10000000,
-        description="Transaction amount"
-    )
+    time: float = Field(ge=0)
+    amount: float = Field(ge=0)
 
-    transactions_last_24h: int = Field(
-        ge=0,
-        le=1000
-    )
-
-    account_age_days: int = Field(
-        ge=0
-    )
-
-    is_foreign_transaction: bool
-
-    failed_attempts: int = Field(
-        ge=0,
-        le=100
-    )
+    v1: float
+    v2: float
+    v3: float
+    v4: float
+    v5: float
+    v6: float
+    v7: float
+    v8: float
+    v9: float
+    v10: float
+    v11: float
+    v12: float
+    v13: float
+    v14: float
+    v15: float
+    v16: float
+    v17: float
+    v18: float
+    v19: float
+    v20: float
+    v21: float
+    v22: float
+    v23: float
+    v24: float
+    v25: float
+    v26: float
+    v27: float
+    v28: float
 
 
 class FraudPrediction(BaseModel):
     is_fraud: bool
-    risk_score: float
+    fraud_probability: float
     risk_level: str
-    reasons: list[str]

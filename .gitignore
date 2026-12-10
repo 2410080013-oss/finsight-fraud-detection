@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local transaction data
+data/creditcard.csv
+
+# Trained machine learning models
+models/*.joblib
