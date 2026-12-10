@@ -8,10 +8,19 @@ import pandas as pd
 ROOT_DIR = Path(__file__).resolve().parent.parent
 MODEL_PATH = ROOT_DIR / "models" / "fraud_pipeline.joblib"
 
-model = joblib.load(MODEL_PATH)
+
+def load_model():
+    if not MODEL_PATH.exists():
+        raise FileNotFoundError(
+            "Trained model not found. Train the model first."
+        )
+
+    return joblib.load(MODEL_PATH)
 
 
 def predict_fraud_ml(features: dict) -> dict:
+    model = load_model()
+
     expected_features = list(model.feature_names_in_)
 
     missing_features = [
@@ -35,10 +44,7 @@ def predict_fraud_ml(features: dict) -> dict:
         columns=expected_features
     )
 
-    probability = float(
-        model.predict_proba(input_data)[0][1]
-    )
-
+    probability = float(model.predict_proba(input_data)[0][1])
     prediction = probability >= 0.5
 
     if probability >= 0.5:
