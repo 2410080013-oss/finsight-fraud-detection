@@ -222,6 +222,46 @@ API documentation:
 
 http://127.0.0.1:8000/docs
 
+## Run with Docker
+
+Make sure you have downloaded the dataset, trained the model, and generated `models/fraud_pipeline.joblib` before building the Docker image.
+
+Build the Docker image:
+
+```bash
+docker build -t finsight-fraud-detection:v1 .
+```
+
+Start the container:
+
+```bash
+docker run -d --name finsight-api -p 8000:8000 finsight-fraud-detection:v1
+```
+
+Open the API documentation:
+
+http://localhost:8000/docs
+
+Check the container:
+
+```bash
+docker ps
+```
+
+View container logs:
+
+```bash
+docker logs finsight-api
+```
+
+Stop the container:
+
+```bash
+docker stop finsight-api
+```
+
+The dataset and trained model are kept out of the Git repository. Users must generate the model locally before building the Docker image.
+
 
 
 ## API Endpoints
