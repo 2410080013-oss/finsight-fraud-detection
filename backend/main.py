@@ -1,12 +1,15 @@
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from backend.schemas import TransactionInput, FraudPrediction
+from backend.fraud_engine import predict_fraud
+
 app = FastAPI(
     title="FinSight Fraud Detection API",
-    description="An explainable machine learning platform for detecting fraudulent transactions.",
+    description="An explainable transaction fraud detection platform.",
     version="1.0.0"
 )
-
 
 app.add_middleware(
     CORSMiddleware,
@@ -33,6 +36,11 @@ def health_check():
     }
 
 
+@app.post("/predict", response_model=FraudPrediction)
+def detect_fraud(transaction: TransactionInput):
+    return predict_fraud(transaction)
+
+
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    uvicorn.run("backend.main:app", host="127.0.0.1", port=8000, reload=True)
